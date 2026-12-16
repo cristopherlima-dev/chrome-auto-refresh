@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Auto refresh</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topo">
+    <span class="icone">&#x21bb;</span>
+    <h1>Auto refresh</h1>
+  </header>
+
+  <section>
+    <div class="rotulo">Aba atual</div>
+    <div id="tituloAba" class="titulo-aba">Carregando...</div>
+  </section>
+
+  <section>
+    <label for="intervalo" class="rotulo">Intervalo (segundos)</label>
+    <input type="number" id="intervalo" min="1" value="60">
+  </section>
+
+  <section class="painel">
+    <div class="rotulo">Próximo refresh em</div>
+    <div id="contador" class="contador">--:--</div>
+    <span id="status" class="status parado">Parado</span>
+  </section>
+
+  <section class="botoes">
+    <button id="btnIniciar">&#9654; Iniciar</button>
+    <button id="btnPausar">&#10074;&#10074; Pausar</button>
+    <button id="btnParar">&#9632; Parar</button>
+  </section>
+
+  <section class="lista">
+    <div class="rotulo">Abas com refresh</div>
+    <ul id="listaAbas">
+      <li class="vazio">Nenhuma aba com refresh ativo</li>
+    </ul>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

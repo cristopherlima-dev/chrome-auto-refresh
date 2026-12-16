@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome Auto Refresh",
+  "version": "1.0.0",
+  "description": "Recarrega automaticamente as abas escolhidas, com intervalo em segundos.",
+  "permissions": ["tabs", "storage", "alarms"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Auto refresh",
+    "default_popup": "popup.html"
+  }
+}

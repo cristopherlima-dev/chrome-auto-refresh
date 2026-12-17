@@ -93,3 +93,6 @@ button:hover { background: var(--fundo-painel); }
 .lista li .info.rodando { color: var(--verde-texto); }
 .lista li .info.pausado { color: var(--amarelo-texto); }
 .lista li.vazio { color: var(--texto-suave); }
+.lista li.clicavel { cursor: pointer; margin: 0 -6px; padding: 4px 6px; border-radius: 6px; }
+.lista li.clicavel:hover { background: var(--fundo-painel); }
+.lista li.clicavel:hover .nome { color: var(--destaque); }

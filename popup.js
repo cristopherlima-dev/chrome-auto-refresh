@@ -77,10 +77,36 @@ function desenharLista(estado) {
       ? cfg.intervalo + "s · pausado " + formatar(cfg.restante)
       : cfg.intervalo + "s · " + formatar(cfg.restante);
 
+    li.className = "clicavel";
+    li.title = "Clique para abrir esta aba";
+    li.dataset.url = url;
+
     li.append(nome, info);
     elLista.appendChild(li);
   }
 }
+
+// Leva o usuário até a aba da URL: foca se estiver aberta, senão abre uma nova
+async function abrirAba(url) {
+  const abas = await chrome.tabs.query({});
+  const aba = abas.find((a) => a.url === url);
+
+  if (aba) {
+    await chrome.tabs.update(aba.id, { active: true });
+    await chrome.windows.update(aba.windowId, { focused: true });
+  } else {
+    await chrome.tabs.create({ url });  // a config salva pela URL volta a valer
+  }
+  window.close();  // fecha o popup
+}
+
+// Clique na lista: um único "ouvinte" na <ul>. Usa "mousedown" porque a lista é
+// redesenhada a cada segundo e um "click" poderia se perder no meio da troca.
+elLista.addEventListener("mousedown", (evento) => {
+  if (evento.button !== 0) return;  // só botão esquerdo
+  const li = evento.target.closest("li.clicavel");
+  if (li) abrirAba(li.dataset.url);
+});
 
 // ---------- Botões ----------
 

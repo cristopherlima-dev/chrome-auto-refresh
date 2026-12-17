@@ -11,7 +11,7 @@ Extensão para Google Chrome que recarrega automaticamente as abas escolhidas em
 - **Pausar / Continuar**: congela a contagem e, ao continuar, retoma de onde parou
 - **Parar**: desarma o refresh da aba e zera o contador
 - Várias abas ao mesmo tempo, cada uma com seu próprio intervalo
-- Lista no popup com todas as abas que estão com refresh ativo ou pausado
+- Lista no popup com todas as abas que estão com refresh ativo ou pausado. Clique numa delas para ir até a aba, ou para reabri-la se estiver fechada
 - Contador no ícone da extensão (badge): verde quando está rodando, amarelo quando está pausado
 - As configurações são salvas pela URL e voltam sozinhas quando o Chrome é reaberto
 - Acompanha o tema claro ou escuro do sistema
@@ -37,6 +37,8 @@ A extensão não está publicada na Chrome Web Store. Para instalar:
 4. Use **Pausar/Continuar** para interromper a contagem temporariamente, ou **Parar** para desligar o refresh dessa aba.
 
 Para colocar outra aba em refresh, é só abrir o popup nela e repetir o processo. Cada aba mantém sua própria configuração.
+
+Na lista **Abas com refresh**, clique em qualquer item para ir direto até a aba, mesmo que ela esteja em outra janela. Se a aba tiver sido fechada, ela é reaberta numa aba nova e o refresh volta a valer.
 
 ## Estrutura do projeto
 
@@ -74,6 +76,7 @@ A extensão não envia nenhum dado para fora do navegador.
 - Se houver mais de uma aba aberta com a mesma URL, todas são recarregadas juntas, porque compartilham a mesma configuração.
 - Ao reabrir o Chrome, a contagem das abas que estavam rodando começa do zero, para evitar que todas recarreguem ao mesmo tempo assim que o navegador abre.
 - Abas pausadas continuam pausadas depois de reabrir o Chrome, mantendo os segundos que faltavam.
+- Ao clicar numa aba da lista, se houver mais de uma aba aberta com a mesma URL, a extensão vai para a primeira que encontrar.
 
 ## Tecnologias
 
